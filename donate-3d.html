@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Support AlumNet | Donate</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/3d-styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loading">
+    <div class="loader"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Three.js Canvas -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- Navbar -->
+    <nav class="navbar-3d">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <a class="text-white text-decoration-none fw-bold fs-4" href="3d-home.html">🎓 AlumNet</a>
+          <div>
+            <a href="dashboard-3d.html" class="nav-link d-inline-block">Dashboard</a>
+            <a href="events-3d.html" class="nav-link d-inline-block">Events</a>
+            <a href="jobs-3d.html" class="nav-link d-inline-block">Jobs</a>
+            <a href="stories-3d.html" class="nav-link d-inline-block">Stories</a>
+            <a href="profile-3d.html" class="nav-link d-inline-block">Profile</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Donate -->
+    <div class="container" style="margin-top: 120px; padding-bottom: 60px;">
+      <div class="text-center mb-5 fade-in-up">
+        <h1 style="font-size: 3.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Support Our Community</h1>
+        <p style="color: rgba(255,255,255,0.7); font-size: 1.2rem;">Your generosity helps current and future students thrive</p>
+      </div>
+      
+      <div class="row g-4 mb-5">
+        <!-- Impact Stats -->
+        <div class="col-md-4">
+          <div class="card-3d text-center">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎓</div>
+            <h3 style="color: #667eea;">$2.5M+</h3>
+            <p style="color: rgba(255,255,255,0.7);">Raised in Scholarships</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-3d text-center">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">👨‍🎓</div>
+            <h3 style="color: #667eea;">1,500+</h3>
+            <p style="color: rgba(255,255,255,0.7);">Students Supported</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card-3d text-center">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">💝</div>
+            <h3 style="color: #667eea;">5,000+</h3>
+            <p style="color: rgba(255,255,255,0.7);">Alumni Donors</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="row g-4">
+        <!-- Donation Form -->
+        <div class="col-lg-7">
+          <div class="card-3d">
+            <h3 class="mb-4">Make a Donation</h3>
+            <form id="donationForm">
+              <!-- Donation Type -->
+              <div class="mb-4">
+                <label class="form-label">Select Donation Type</label>
+                <div class="row g-3">
+                  <div class="col-6">
+                    <input type="radio" class="btn-check" name="donationType" id="oneTime" value="one-time" checked>
+                    <label class="btn btn-outline-light w-100" for="oneTime">One-Time</label>
+                  </div>
+                  <div class="col-6">
+                    <input type="radio" class="btn-check" name="donationType" id="monthly" value="monthly">
+                    <label class="btn btn-outline-light w-100" for="monthly">Monthly</label>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Amount Selection -->
+              <div class="mb-4">
+                <label class="form-label">Select Amount</label>
+                <div class="row g-3 mb-3">
+                  <div class="col-4">
+                    <input type="radio" class="btn-check" name="amount" id="amount25" value="25">
+                    <label class="btn btn-outline-light w-100" for="amount25">$25</label>
+                  </div>
+                  <div class="col-4">
+                    <input type="radio" class="btn-check" name="amount" id="amount50" value="50" checked>
+                    <label class="btn btn-outline-light w-100" for="amount50">$50</label>
+                  </div>
+                  <div class="col-4">
+                    <input type="radio" class="btn-check" name="amount" id="amount100" value="100">
+                    <label class="btn btn-outline-light w-100" for="amount100">$100</label>
+                  </div>
+                  <div class="col-4">
+                    <input type="radio" class="btn-check" name="amount" id="amount250" value="250">
+                    <label class="btn btn-outline-light w-100" for="amount250">$250</label>
+                  </div>
+                  <div class="col-4">
+                    <input type="radio" class="btn-check" name="amount" id="amount500" value="500">
+                    <label class="btn btn-outline-light w-100" for="amount500">$500</label>
+                  </div>
+                  <div class="col-4">
+                    <input type="radio" class="btn-check" name="amount" id="amountCustom" value="custom">
+                    <label class="btn btn-outline-light w-100" for="amountCustom">Custom</label>
+                  </div>
+                </div>
+                <input type="number" class="form-control glass-input" id="customAmount" placeholder="Enter custom amount" style="display: none;">
+              </div>
+              
+              <!-- Designation -->
+              <div class="mb-4">
+                <label for="designation" class="form-label">Designate Your Gift</label>
+                <select class="form-select glass-input" id="designation" required>
+                  <option value="general">General Scholarship Fund</option>
+                  <option value="cs">Computer Science Department</option>
+                  <option value="engineering">Engineering Department</option>
+                  <option value="arts">Arts & Humanities</option>
+                  <option value="athletics">Athletics Program</option>
+                  <option value="library">Library Resources</option>
+                  <option value="research">Research Initiatives</option>
+                </select>
+              </div>
+              
+              <!-- Donor Information -->
+              <div class="mb-4">
+                <h5 class="mb-3">Donor Information</h5>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <input type="text" class="form-control glass-input" placeholder="First Name" required>
+                  </div>
+                  <div class="col-md-6">
+                    <input type="text" class="form-control glass-input" placeholder="Last Name" required>
+                  </div>
+                  <div class="col-12">
+                    <input type="email" class="form-control glass-input" placeholder="Email Address" required>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Recognition -->
+              <div class="mb-4">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="anonymous">
+                  <label class="form-check-label" for="anonymous" style="color: rgba(255,255,255,0.8);">
+                    Make this donation anonymous
+                  </label>
+                </div>
+              </div>
+              
+              <!-- Submit -->
+              <button type="submit" class="btn-3d w-100">
+                <i class="bi bi-heart-fill"></i> Complete Donation
+              </button>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Impact & Benefits -->
+        <div class="col-lg-5">
+          <div class="card-3d mb-4">
+            <h4 class="mb-3"><i class="bi bi-star-fill"></i> Your Impact</h4>
+            <div class="mb-3 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <h6 style="color: #667eea;">$25</h6>
+              <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 0.9rem;">Provides textbooks for one student for a semester</p>
+            </div>
+            <div class="mb-3 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <h6 style="color: #667eea;">$100</h6>
+              <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 0.9rem;">Covers lab fees and materials for one course</p>
+            </div>
+            <div class="mb-3 pb-3" style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+              <h6 style="color: #667eea;">$500</h6>
+              <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 0.9rem;">Funds a month of meals for a student in need</p>
+            </div>
+            <div>
+              <h6 style="color: #667eea;">$1,000+</h6>
+              <p style="color: rgba(255,255,255,0.7); margin: 0; font-size: 0.9rem;">Provides a partial scholarship for one semester</p>
+            </div>
+          </div>
+          
+          <div class="card-3d">
+            <h4 class="mb-3"><i class="bi bi-gift-fill"></i> Donor Benefits</h4>
+            <ul style="color: rgba(255,255,255,0.8); padding-left: 1.2rem;">
+              <li class="mb-2">Tax-deductible donation receipt</li>
+              <li class="mb-2">Recognition in annual donor report</li>
+              <li class="mb-2">Exclusive donor event invitations</li>
+              <li class="mb-2">Impact reports showing how your donation helps</li>
+              <li class="mb-2">Alumni network benefits and updates</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Other Ways to Give -->
+      <div class="card-3d mt-5">
+        <h3 class="mb-4 text-center">Other Ways to Give</h3>
+        <div class="row g-4 text-center">
+          <div class="col-md-3">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏢</div>
+            <h5>Corporate Matching</h5>
+            <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">Double your impact through employer matching programs</p>
+          </div>
+          <div class="col-md-3">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">📄</div>
+            <h5>Planned Giving</h5>
+            <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">Include AlumNet in your estate planning</p>
+          </div>
+          <div class="col-md-3">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">📈</div>
+            <h5>Stock Gifts</h5>
+            <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">Donate appreciated securities for tax benefits</p>
+          </div>
+          <div class="col-md-3">
+            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🎯</div>
+            <h5>Endowments</h5>
+            <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">Create a lasting legacy with an endowed fund</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/assets/js/3d-background.js"></script>
+  <script>
+    // Show custom amount input when custom is selected
+    document.querySelectorAll('input[name="amount"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        const customInput = document.getElementById('customAmount');
+        if (e.target.value === 'custom') {
+          customInput.style.display = 'block';
+          customInput.required = true;
+        } else {
+          customInput.style.display = 'none';
+          customInput.required = false;
+        }
+      });
+    });
+
+    // Handle form submission
+    document.getElementById('donationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Get form values
+      const donationType = document.querySelector('input[name="donationType"]:checked').value;
+      const amountRadio = document.querySelector('input[name="amount"]:checked');
+      const amount = amountRadio.value === 'custom' 
+        ? document.getElementById('customAmount').value 
+        : amountRadio.value;
+      const designation = document.getElementById('designation').value;
+      const anonymous = document.getElementById('anonymous').checked;
+      
+      // Show success message (in production, this would process payment)
+      alert(`Thank you for your ${donationType} donation of $${amount} to ${designation}!`);
+      
+      // Reset form
+      e.target.reset();
+      document.getElementById('customAmount').style.display = 'none';
+    });
+  </script>
+</body>
+</html>

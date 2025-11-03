@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Profile | AlumNet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/3d-styles.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loading">
+    <div class="loader"></div>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Three.js Canvas -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- Navbar -->
+    <nav class="navbar-3d">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <a class="text-white text-decoration-none fw-bold fs-4" href="3d-home.html">🎓 AlumNet</a>
+          <div>
+            <a href="dashboard-3d.html" class="nav-link d-inline-block">Dashboard</a>
+            <a href="events-3d.html" class="nav-link d-inline-block">Events</a>
+            <a href="jobs-3d.html" class="nav-link d-inline-block">Jobs</a>
+            <a href="stories-3d.html" class="nav-link d-inline-block">Stories</a>
+            <a href="profile-3d.html" class="nav-link d-inline-block">Profile</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Edit Profile -->
+    <div class="container" style="margin-top: 120px; padding-bottom: 60px;">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="card-3d">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <h2><i class="bi bi-pencil-square"></i> Edit Profile</h2>
+              <a href="profile-3d.html" class="btn btn-outline-light">
+                <i class="bi bi-x-lg"></i> Cancel
+              </a>
+            </div>
+            
+            <form id="editProfileForm">
+              <!-- Profile Picture -->
+              <div class="text-center mb-5">
+                <div style="width: 150px; height: 150px; margin: 0 auto; background: linear-gradient(135deg, #667eea, #764ba2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 5rem; cursor: pointer;" onclick="document.getElementById('profilePicture').click()">
+                  👤
+                </div>
+                <input type="file" id="profilePicture" accept="image/*" style="display: none;">
+                <button type="button" class="btn btn-outline-light mt-3" onclick="document.getElementById('profilePicture').click()">
+                  <i class="bi bi-camera"></i> Change Photo
+                </button>
+              </div>
+              
+              <!-- Basic Information -->
+              <h4 class="mb-3"><i class="bi bi-person-badge"></i> Basic Information</h4>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label for="firstName" class="form-label">First Name</label>
+                  <input type="text" class="form-control glass-input" id="firstName" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="lastName" class="form-label">Last Name</label>
+                  <input type="text" class="form-control glass-input" id="lastName" required>
+                </div>
+                <div class="col-12">
+                  <label for="email" class="form-label">Email Address</label>
+                  <input type="email" class="form-control glass-input" id="email" required>
+                </div>
+                <div class="col-md-6">
+                  <label for="phone" class="form-label">Phone Number</label>
+                  <input type="tel" class="form-control glass-input" id="phone" placeholder="+1 (555) 123-4567">
+                </div>
+                <div class="col-md-6">
+                  <label for="birthday" class="form-label">Date of Birth</label>
+                  <input type="date" class="form-control glass-input" id="birthday">
+                </div>
+              </div>
+              
+              <!-- Academic Information -->
+              <h4 class="mb-3"><i class="bi bi-mortarboard"></i> Academic Information</h4>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label for="gradYear" class="form-label">Graduation Year</label>
+                  <select class="form-select glass-input" id="gradYear">
+                    <option value="">Select Year</option>
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                    <option value="2021">2021</option>
+                    <option value="2020">2020</option>
+                    <option value="2019">2019</option>
+                    <option value="2018">2018</option>
+                    <option value="2017">2017</option>
+                    <option value="2016">2016</option>
+                    <option value="2015">2015</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="major" class="form-label">Major</label>
+                  <select class="form-select glass-input" id="major">
+                    <option value="">Select Major</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Business">Business</option>
+                    <option value="Medicine">Medicine</option>
+                    <option value="Arts">Arts</option>
+                    <option value="Science">Science</option>
+                    <option value="Law">Law</option>
+                    <option value="Education">Education</option>
+                  </select>
+                </div>
+                <div class="col-12">
+                  <label for="degree" class="form-label">Degree</label>
+                  <select class="form-select glass-input" id="degree">
+                    <option value="">Select Degree</option>
+                    <option value="Bachelor's">Bachelor's Degree</option>
+                    <option value="Master's">Master's Degree</option>
+                    <option value="PhD">PhD</option>
+                    <option value="MBA">MBA</option>
+                    <option value="Certificate">Certificate</option>
+                  </select>
+                </div>
+              </div>
+              
+              <!-- Professional Information -->
+              <h4 class="mb-3"><i class="bi bi-briefcase"></i> Professional Information</h4>
+              <div class="row g-3 mb-4">
+                <div class="col-12">
+                  <label for="company" class="form-label">Current Company</label>
+                  <input type="text" class="form-control glass-input" id="company" placeholder="Your company name">
+                </div>
+                <div class="col-12">
+                  <label for="position" class="form-label">Position/Title</label>
+                  <input type="text" class="form-control glass-input" id="position" placeholder="Your job title">
+                </div>
+                <div class="col-12">
+                  <label for="industry" class="form-label">Industry</label>
+                  <select class="form-select glass-input" id="industry">
+                    <option value="">Select Industry</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Education">Education</option>
+                    <option value="Consulting">Consulting</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              
+              <!-- Location -->
+              <h4 class="mb-3"><i class="bi bi-geo-alt"></i> Location</h4>
+              <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                  <label for="city" class="form-label">City</label>
+                  <input type="text" class="form-control glass-input" id="city" placeholder="City">
+                </div>
+                <div class="col-md-6">
+                  <label for="country" class="form-label">Country</label>
+                  <input type="text" class="form-control glass-input" id="country" placeholder="Country">
+                </div>
+              </div>
+              
+              <!-- Social Links -->
+              <h4 class="mb-3"><i class="bi bi-link-45deg"></i> Social Links</h4>
+              <div class="row g-3 mb-4">
+                <div class="col-12">
+                  <label for="linkedin" class="form-label"><i class="bi bi-linkedin"></i> LinkedIn</label>
+                  <input type="url" class="form-control glass-input" id="linkedin" placeholder="https://linkedin.com/in/username">
+                </div>
+                <div class="col-12">
+                  <label for="twitter" class="form-label"><i class="bi bi-twitter"></i> Twitter</label>
+                  <input type="url" class="form-control glass-input" id="twitter" placeholder="https://twitter.com/username">
+                </div>
+                <div class="col-12">
+                  <label for="website" class="form-label"><i class="bi bi-globe"></i> Personal Website</label>
+                  <input type="url" class="form-control glass-input" id="website" placeholder="https://yourwebsite.com">
+                </div>
+              </div>
+              
+              <!-- Bio -->
+              <h4 class="mb-3"><i class="bi bi-file-text"></i> About You</h4>
+              <div class="mb-4">
+                <label for="bio" class="form-label">Bio</label>
+                <textarea class="form-control glass-input" id="bio" rows="5" placeholder="Tell us about yourself, your interests, and your professional journey..."></textarea>
+                <small style="color: rgba(255,255,255,0.5);">Maximum 500 characters</small>
+              </div>
+              
+              <!-- Privacy Settings -->
+              <h4 class="mb-3"><i class="bi bi-shield-check"></i> Privacy Settings</h4>
+              <div class="mb-4">
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="showEmail" checked>
+                  <label class="form-check-label" for="showEmail" style="color: rgba(255,255,255,0.8);">
+                    Show email to other alumni
+                  </label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="showPhone" checked>
+                  <label class="form-check-label" for="showPhone" style="color: rgba(255,255,255,0.8);">
+                    Show phone number to other alumni
+                  </label>
+                </div>
+                <div class="form-check mb-2">
+                  <input class="form-check-input" type="checkbox" id="jobAlerts" checked>
+                  <label class="form-check-label" for="jobAlerts" style="color: rgba(255,255,255,0.8);">
+                    Receive job opportunity notifications
+                  </label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="eventNotifications" checked>
+                  <label class="form-check-label" for="eventNotifications" style="color: rgba(255,255,255,0.8);">
+                    Receive event notifications
+                  </label>
+                </div>
+              </div>
+              
+              <!-- Submit Buttons -->
+              <div class="d-flex gap-3">
+                <button type="submit" class="btn-3d flex-grow-1">
+                  <i class="bi bi-check-circle"></i> Save Changes
+                </button>
+                <a href="profile-3d.html" class="btn btn-outline-light flex-grow-1 text-center" style="line-height: 2.5;">
+                  Cancel
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/assets/js/3d-background.js"></script>
+  <script>
+    // Auth guard
+    const token = localStorage.getItem('token');
+    if (!token) {
+      window.location.href = '/login-3d.html';
+    }
+
+    // Load current user data
+    async function loadUserData() {
+      try {
+        const res = await fetch('/api/users/me', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        
+        if (!res.ok) {
+          throw new Error('Failed to fetch user data');
+        }
+        
+        const data = await res.json();
+        
+        // Populate form with current data
+        const nameParts = data.user.name.split(' ');
+        document.getElementById('firstName').value = nameParts[0] || '';
+        document.getElementById('lastName').value = nameParts.slice(1).join(' ') || '';
+        document.getElementById('email').value = data.user.email || '';
+        
+        // Set default values for demo
+        document.getElementById('phone').value = '+1 (555) 123-4567';
+        document.getElementById('gradYear').value = '2020';
+        document.getElementById('major').value = 'Computer Science';
+        document.getElementById('degree').value = "Bachelor's";
+        document.getElementById('position').value = 'Senior Software Engineer';
+        document.getElementById('company').value = 'TechCorp';
+        document.getElementById('industry').value = 'Technology';
+        document.getElementById('city').value = 'San Francisco';
+        document.getElementById('country').value = 'United States';
+        document.getElementById('linkedin').value = 'https://linkedin.com/in/username';
+        document.getElementById('website').value = 'https://myportfolio.com';
+        document.getElementById('bio').value = 'Passionate software engineer with a love for building innovative solutions.';
+        
+      } catch (error) {
+        console.error('Error loading user data:', error);
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        window.location.href = '/login-3d.html';
+      }
+    }
+
+    // Handle form submission
+    document.getElementById('editProfileForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // In production, this would send data to backend API
+      const firstName = document.getElementById('firstName').value;
+      const lastName = document.getElementById('lastName').value;
+      
+      // Show success message
+      alert('Profile updated successfully!');
+      
+      // Redirect to profile page
+      window.location.href = '/profile-3d.html';
+    });
+
+    // Handle profile picture upload
+    document.getElementById('profilePicture').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        // In production, this would upload to server
+        console.log('Profile picture selected:', file.name);
+        alert('Profile picture will be uploaded when you save changes.');
+      }
+    });
+
+    // Load user data on page load
+    loadUserData();
+  </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Database
+backend/data.sqlite3
+backend/*.db
+backend/*.sqlite
+backend/*.sqlite3
+*.db
+*.sqlite
+
+# Environment Variables
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+backend/.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# OS Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editor Directories and Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# Build Outputs
+dist/
+build/
+out/
+.cache/
+.parcel-cache/
+
+# Testing
+coverage/
+.nyc_output/
+*.test.js.snap
+
+# Temporary Files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# Uploads Directory (if any)
+uploads/
+public/uploads/
+
+# Sensitive Configuration
+config/production.json
+secrets.json
+
+# JWT Keys (if storing separately)
+private.key
+public.key
+*.pem
+
+# Lock Files (optional - uncomment if needed)
+# package-lock.json
+# yarn.lock

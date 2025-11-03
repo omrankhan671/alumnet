@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AlumNet | Enhanced 3D Experience</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/css/3d-styles-enhanced.css" rel="stylesheet">
+  <style>
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .hero-content {
+      max-width: 900px;
+    }
+    
+    .hero-title {
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 900;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1.5rem;
+      animation: fadeInUp 1s ease 0.3s both;
+    }
+    
+    .hero-subtitle {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 2rem;
+      animation: fadeInUp 1s ease 0.6s both;
+    }
+    
+    .hero-cta {
+      animation: fadeInUp 1s ease 0.9s both;
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 60px 0;
+    }
+    
+    .feature-card {
+      animation: fadeInUp 0.8s ease backwards;
+    }
+    
+    .feature-card:nth-child(1) { animation-delay: 0.2s; }
+    .feature-card:nth-child(2) { animation-delay: 0.4s; }
+    .feature-card:nth-child(3) { animation-delay: 0.6s; }
+    .feature-card:nth-child(4) { animation-delay: 0.8s; }
+    
+    .stats-section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin: 60px 0;
+    }
+    
+    .stat-card {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      transition: all 0.4s ease;
+    }
+    
+    .stat-card:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(102, 126, 234, 0.4);
+      border-color: rgba(102, 126, 234, 0.5);
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #667eea, #f093fb);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .stat-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.1rem;
+      margin-top: 10px;
+    }
+    
+    .cta-section {
+      text-align: center;
+      padding: 80px 20px;
+      margin: 60px 0;
+    }
+    
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-20px); }
+      60% { transform: translateX(-50%) translateY(-10px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loading">
+    <div class="loader"></div>
+    <p>Initializing Enhanced 3D Experience...</p>
+  </div>
+
+  <!-- Three.js Canvas -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Content -->
+  <div class="content">
+    <!-- Navbar -->
+    <nav class="navbar-3d">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-center">
+          <a class="text-white text-decoration-none fw-bold fs-4" href="3d-home-enhanced.html">🎓 AlumNet Enhanced</a>
+          <div>
+            <a href="dashboard-3d.html" class="nav-link d-inline-block">Dashboard</a>
+            <a href="events-3d.html" class="nav-link d-inline-block">Events</a>
+            <a href="jobs-3d.html" class="nav-link d-inline-block">Jobs</a>
+            <a href="stories-3d.html" class="nav-link d-inline-block">Stories</a>
+            <a href="register-3d.html" class="btn btn-outline-light btn-sm ms-2">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <h1 class="hero-title">Welcome to the Future</h1>
+        <p class="hero-subtitle">Experience AlumNet like never before with our enhanced 3D environment featuring 5,000+ particles, floating shapes, and interactive effects</p>
+        <div class="hero-cta">
+          <button class="btn-3d me-3" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+            <i class="bi bi-rocket-takeoff"></i> Explore Features
+          </button>
+          <button class="btn btn-outline-light btn-lg" onclick="window.location.href='register-3d.html'">
+            <i class="bi bi-person-plus"></i> Join Now
+          </button>
+        </div>
+      </div>
+      <div class="scroll-indicator">
+        <i class="bi bi-chevron-down text-white" style="font-size: 2rem; opacity: 0.6;"></i>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="container" style="padding: 80px 0;">
+      <div class="text-center mb-5">
+        <h2 style="font-size: 3rem; color: #fff; font-weight: 800;">Enhanced 3D Features</h2>
+        <p style="color: rgba(255,255,255,0.7); font-size: 1.2rem;">Premium visual effects that bring your experience to life</p>
+      </div>
+      
+      <div class="feature-grid">
+        <div class="card-3d feature-card text-center">
+          <div style="font-size: 4rem; margin-bottom: 20px;">🌌</div>
+          <h4>5000+ Particles</h4>
+          <p>Enhanced galaxy with 5-arm spiral formation and dynamic colors. Each particle has unique size, velocity, and brightness.</p>
+        </div>
+        
+        <div class="card-3d feature-card text-center">
+          <div style="font-size: 4rem; margin-bottom: 20px;">🎯</div>
+          <h4>Click Interactions</h4>
+          <p>Click anywhere to create ripple effects that expand and fade. Watch the 3D space react to your input in real-time.</p>
+        </div>
+        
+        <div class="card-3d feature-card text-center">
+          <div style="font-size: 4rem; margin-bottom: 20px;">💎</div>
+          <h4>Floating Shapes</h4>
+          <p>6 geometric shapes float and rotate in 3D space with independent animations, adding depth to the environment.</p>
+        </div>
+        
+        <div class="card-3d feature-card text-center">
+          <div style="font-size: 4rem; margin-bottom: 20px;">💡</div>
+          <h4>Dynamic Lighting</h4>
+          <p>3 pulsing point lights plus a sweeping spotlight create an immersive atmosphere with depth and dimension.</p>
+        </div>
+        
+        <div class="card-3d feature-card text-center">
+          <div style="font-size: 4rem; margin-bottom: 20px;">🌊</div>
+          <h4>Animated Globe</h4>
+          <p>Enhanced wireframe globe with pulsing scale animation, inner glow sphere, and rotating outer ring.</p>
+        </div>
+        
+        <div class="card-3d feature-card text-center">
+          <div style="font-size: 4rem; margin-bottom: 20px;">🎨</div>
+          <h4>Depth & Fog</h4>
+          <p>Scene fog and shadows create realistic depth perception. Objects fade into distance for cinematic effect.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="container" style="padding: 80px 0;">
+      <div class="stats-section">
+        <div class="stat-card">
+          <div class="stat-number">5000</div>
+          <div class="stat-label">Animated Particles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">6</div>
+          <div class="stat-label">Floating Shapes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">60</div>
+          <div class="stat-label">FPS Performance</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Possibilities</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="container" style="padding: 80px 0;">
+      <div class="text-center mb-5">
+        <h2 style="font-size: 3rem; color: #fff; font-weight: 800;">Standard vs Enhanced</h2>
+        <p style="color: rgba(255,255,255,0.7); font-size: 1.2rem;">See what's new in the enhanced version</p>
+      </div>
+      
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card-3d">
+            <h4 class="mb-4"><i class="bi bi-star"></i> Standard Version</h4>
+            <ul style="color: rgba(255,255,255,0.8); line-height: 2;">
+              <li>3,000 particles</li>
+              <li>Basic spiral galaxy</li>
+              <li>Wireframe globe</li>
+              <li>2 point lights</li>
+              <li>Mouse parallax</li>
+              <li>Simple animations</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="col-md-6">
+          <div class="card-3d" style="border-color: rgba(102, 126, 234, 0.5); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);">
+            <h4 class="mb-4"><i class="bi bi-stars"></i> Enhanced Version</h4>
+            <ul style="color: rgba(255,255,255,0.9); line-height: 2;">
+              <li><strong>5,000 particles</strong> with individual velocities</li>
+              <li><strong>5-arm galaxy</strong> with depth-based colors</li>
+              <li><strong>Animated globe</strong> with inner glow & ring</li>
+              <li><strong>4 dynamic lights</strong> + sweeping spotlight</li>
+              <li><strong>6 floating shapes</strong> with independent animations</li>
+              <li><strong>Click ripple effects</strong> + fog depth</li>
+              <li><strong>Enhanced shaders</strong> & shadows</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="glass-container" style="max-width: 700px;">
+        <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to Experience It?</h2>
+        <p style="color: rgba(255,255,255,0.8); font-size: 1.2rem; margin-bottom: 2rem;">
+          Join AlumNet today and explore our enhanced 3D environment. Connect with alumni, discover opportunities, and be part of something extraordinary.
+        </p>
+        <button class="btn-3d btn-lg me-3" onclick="window.location.href='register-3d.html'">
+          <i class="bi bi-rocket"></i> Get Started Free
+        </button>
+        <button class="btn btn-outline-light btn-lg" onclick="window.location.href='3d-home.html'">
+          <i class="bi bi-arrow-left"></i> Back to Standard
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-5" style="border-top: 1px solid rgba(255,255,255,0.1);">
+      <p style="color: rgba(255,255,255,0.6);">
+        © 2025 AlumNet. Enhanced 3D Experience powered by Three.js
+      </p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="/assets/js/3d-background-enhanced.js"></script>
+</body>
+</html>
